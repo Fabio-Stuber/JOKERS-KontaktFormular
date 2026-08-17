@@ -169,8 +169,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const hinweisDiv = document.getElementById("datum-hinweis");
 
     // 1. Liste der gesperrten Tage
-    const ausgebuchtTage = ['2026-09-07'];
-    const fussballTage = ['2026-07-12', '2026-07-11', '2026-07-15', '2026-07-18', '2026-07-19'];
+    const ausgebuchtTage = ['2026-09-06'];
+    const spezial = ['2026-09-07'];
+
+    const fussballTage = ['2026-08-17', '2026-08-18', '2026-08-19', '2026-08-20', ''];
     
     // Tage, an denen entgegen der normalen Ruhetage (So/Mo) trotzdem offen ist
     const eventTage = ['']; 
@@ -215,7 +217,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Fall 2: WM-Lounge / Fussballspiele
         if (fussballTage.includes(selectedValue)) {
-            setFormularStatus(true, "Keine Reservationen fuer Fussballspiele und die WM Lounge möglich.");
+            setFormularStatus(true, "SOMMERPAUSE | 28. Juli 2026 - 20. August 2026 | Ab Freitag, 21. August sind wir wieder für euch da.");
+            return;
+        }
+
+                // Fall 2: WM-Lounge / Fussballspiele
+        if (spezial.includes(selectedValue)) {
+            setFormularStatus(true, "Wir sind ausgebucht. Eine Reservierung ist an diesem Datum nicht mehr möglich. Evtl. gibt es spontan noch ein paar freie Plätze");
             return;
         }
 
