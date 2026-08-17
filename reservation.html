@@ -95,7 +95,6 @@
                         <input required type="date" id="Datum" name="Datum"
                             oninvalid="this.setCustomValidity('Gib ein Datum ein...')"
                             oninput="this.setCustomValidity('')" min="2025-09-12" />
-                        <div id="datum-hinweis" style="color: red; font-size: 0.9em; margin-top: 5px; display: none;"></div>
                     </div>
 
                     <div class="w3-third w3-container">
@@ -110,6 +109,8 @@
                             placeholder="Anzahl Personen..." />
                     </div>
                 </div>
+                                        <div id="datum-hinweis" style="color: red; margin-top: 5px; display: none;"></div>
+
                 <div class="w3 w3-container">
                     <label for="Anliegen">Dein Anliegen</label>
                     <textarea id="Anliegen" name="Anliegen" placeholder="Dein Anliegen..."
