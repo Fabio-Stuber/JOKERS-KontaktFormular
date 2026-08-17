@@ -209,20 +209,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Fall 1: Tag ist komplett ausgebucht
         if (ausgebuchtTage.includes(selectedValue)) {
-            setFormularStatus(true, "Wir sind ausgebucht. Eine Reservierung ist an diesem Datum nicht mehr moeglich.");
+            setFormularStatus(true, "Wir sind ausgebucht. Eine Reservierung ist an diesem Datum nicht mehr möglich.");
             return;
         }
 
         // Fall 2: WM-Lounge / Fussballspiele
         if (fussballTage.includes(selectedValue)) {
-            setFormularStatus(true, "Keine Reservationen fuer Fussballspiele und die WM Lounge moeglich.");
+            setFormularStatus(true, "Keine Reservationen fuer Fussballspiele und die WM Lounge möglich.");
             return;
         }
 
         // Fall 3: Ruhetag (Sonntag / Montag)
         const istEventTag = eventTage.includes(selectedValue);
         if (!istEventTag && (dayOfWeek === 0 || dayOfWeek === 1)) {
-            setFormularStatus(true, "An diesem Tag ist das Joker's Pub geschlossen. Bitte waehlen Sie ein anderes Datum.");
+            setFormularStatus(true, "An diesem Tag ist das Joker's Pub geschlossen. Bitte wählen Sie ein anderes Datum.");
             return;
         }
 
