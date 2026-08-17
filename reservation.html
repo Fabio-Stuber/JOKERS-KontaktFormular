@@ -182,21 +182,21 @@ document.addEventListener("DOMContentLoaded", function () {
     dateInput.min = today;
 
     // Funktion zum Sperren / Freigeben des Buttons
-    function setFormularStatus(istUngueltig, text = "") {
-        if (istUngueltig) {
-            hinweisDiv.innertext = text;
-            hinweisDiv.style.display = "block";
-            submitBtn.disabled = true;
-            submitBtn.style.opacity = "0.5";
-            submitBtn.style.cursor = "not-allowed";
-        } else {
-            hinweisDiv.innertext = "";
-            hinweisDiv.style.display = "none";
-            submitBtn.disabled = false;
-            submitBtn.style.opacity = "1";
-            submitBtn.style.cursor = "pointer";
-        }
+function setFormularStatus(istUngueltig, text = "") {
+    if (istUngueltig) {
+        hinweisDiv.innerHTML = text; // hier innerHTML statt innerText
+        hinweisDiv.style.display = "block";
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = "0.5";
+        submitBtn.style.cursor = "not-allowed";
+    } else {
+        hinweisDiv.innerHTML = ""; // hier ebenfalls innerHTML
+        hinweisDiv.style.display = "none";
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = "1";
+        submitBtn.style.cursor = "pointer";
     }
+}
 
     // Pruefung bei Aenderung des Datums
     dateInput.addEventListener("change", function () {
@@ -223,7 +223,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 // Fall 2: WM-Lounge / Fussballspiele
         if (spezial.includes(selectedValue)) {
-            setFormularStatus(true, "Wir sind ausgebucht. Eine Reservierung ist an diesem Datum nicht mehr möglich. --- Evtl. gibt es spontan noch ein paar freie Plätze.");
+            setFormularStatus(true, "Wir sind ausgebucht. Eine Reservierung ist an diesem Datum nicht mehr möglich. <br> Evtl. gibt es spontan noch ein paar freie Plätze.");
             return;
         }
 
