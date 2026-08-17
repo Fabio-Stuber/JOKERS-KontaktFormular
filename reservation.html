@@ -127,41 +127,6 @@
     </div>
 
 
-    <script>
-        // Diese Funktion wird ausgefuehrt, sobald die Seite geladen ist
-        window.addEventListener("DOMContentLoaded", function () {
-            // Wir holen uns die Parameter aus der Adresszeile (URL)
-            const urlParams = new URLSearchParams(window.location.search);
-
-            // 1. Datum ausfuellen
-            const datum = urlParams.get('datum');
-            if (datum) {
-                document.getElementById('Datum').value = datum;
-            }
-
-            // 2. Zeit ausfuellen
-            const zeit = urlParams.get('zeit');
-            if (zeit) {
-                document.getElementById('Zeit').value = zeit;
-            }
-
-            // 3. Anliegen ausfuellen
-            const anliegen = urlParams.get('anliegen');
-            if (anliegen) {
-                document.getElementById('Anliegen').value = anliegen;
-            }
-        });
-    </script>
-
-    <script>
-        document.getElementById("message").style.display = "none";
-        document.getElementById("form").onsubmit = function (e) {
-            document.getElementById("form").style.display = "none";
-            document.getElementById("message").style.display = "block";
-        };
-
-    </script>
-
 <script>
 document.addEventListener("DOMContentLoaded", function () {
     const dateInput = document.getElementById("Datum");
@@ -169,17 +134,17 @@ document.addEventListener("DOMContentLoaded", function () {
     const hinweisDiv = document.getElementById("datum-hinweis");
 
     // 1. Liste der gesperrten Tage
-    const ausgebuchtTage = ['2026-09-07'];
+    const ausgebuchtTage = ['2026-03-25', '2026-04-01', '2026-04-21'];
     const fussballTage = ['2026-07-12', '2026-07-11', '2026-07-15', '2026-07-18', '2026-07-19'];
     
     // Tage, an denen entgegen der normalen Ruhetage (So/Mo) trotzdem offen ist
-    const eventTage = ['']; 
+    const eventTage = ['2026-09-07']; 
 
     // Vergangene Tage automatisch sperren
     const today = new Date().toISOString().split("T")[0];
     dateInput.min = today;
 
-    // Funktion zum Sperren / Freigeben des Buttons
+    // Funktion zum Sperren / Freigeben des Buttons und Anzeigen des Hinweises
     function setFormularStatus(istUngueltig, text = "") {
         if (istUngueltig) {
             hinweisDiv.innerText = text;
@@ -196,9 +161,9 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Pruefung bei Aenderung des Datums
-    dateInput.addEventListener("change", function () {
-        const selectedValue = this.value;
+    // Funktion zur Pruefung des Datums
+    function pruefeDatum() {
+        const selectedValue = dateInput.value;
         if (!selectedValue) {
             setFormularStatus(false);
             return;
@@ -207,7 +172,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const selectedDate = new Date(selectedValue);
         const dayOfWeek = selectedDate.getDay(); // 0 = Sonntag, 1 = Montag
 
-        // Fall 1: Tag ist komplett ausgebucht
+        // Fall 1: Tag ist ausgebucht
         if (ausgebuchtTage.includes(selectedValue)) {
             setFormularStatus(true, "Wir sind ausgebucht. Eine Reservierung ist an diesem Datum nicht mehr möglich.");
             return;
@@ -215,7 +180,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Fall 2: WM-Lounge / Fussballspiele
         if (fussballTage.includes(selectedValue)) {
-            setFormularStatus(true, "Keine Reservationen fuer Fussballspiele und die WM Lounge möglich.");
+            setFormularStatus(true, "Keine Reservationen für Fussballspiele und die WM Lounge möglich.");
             return;
         }
 
@@ -226,9 +191,37 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        // Wenn alles passt: Formular freigeben
+        // Wenn das Datum gueltig ist
         setFormularStatus(false);
-    });
+    }
+
+    // Event-Listener fuer manuelle Eingaben
+    dateInput.addEventListener("change", pruefeDatum);
+
+    // --- URL PARAMETER AUSLESEN ---
+    const urlParams = new URLSearchParams(window.location.search);
+
+    // 1. Datum ausfueilen
+    const datum = urlParams.get('datum');
+    if (datum) {
+        dateInput.value = datum;
+    }
+
+    // 2. Zeit ausfueilen
+    const zeit = urlParams.get('zeit');
+    if (zeit) {
+        document.getElementById('Zeit').value = zeit;
+    }
+
+    // 3. Anliegen ausfueilen
+    const anliegen = urlParams.get('anliegen');
+    if (anliegen) {
+        document.getElementById('Anliegen').value = anliegen;
+    }
+
+    // --- PRUEFUNG BEIM LADEN DER SEITE AUSFUEHREN ---
+    // Prueft das Datum sofort, nachdem die URL-Werte eingesetzt wurden
+    pruefeDatum();
 });
 </script>
     
