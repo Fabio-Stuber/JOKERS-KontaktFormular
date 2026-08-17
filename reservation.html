@@ -95,6 +95,7 @@
                         <input required type="date" id="Datum" name="Datum"
                             oninvalid="this.setCustomValidity('Gib ein Datum ein...')"
                             oninput="this.setCustomValidity('')" min="2025-09-12" />
+                        <div id="datum-hinweis" style="color: red; font-size: 0.9em; margin-top: 5px; display: none;"></div>
                     </div>
 
                     <div class="w3-third w3-container">
@@ -159,67 +160,77 @@
         };
 
     </script>
-    <script>
-        // Datum Sperren
-        const gesperrteTage = ['2026-03-25', '2026-04-01', '2026-04-21'];
-        const picker = document.getElementById('Datum');
 
-        picker.addEventListener('change', function (e) {
-            if (gesperrteTage.includes(e.target.value)) {
-                alert('Wir sind ausgebucht. Eine Reservierung ist an diesem Datum nicht mehr möglich!');
-                e.target.value = '';
-            }
-        });
-    </script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const dateInput = document.getElementById("Datum");
+    const submitBtn = document.querySelector('input[type="submit"]');
+    const hinweisDiv = document.getElementById("datum-hinweis");
 
-    <script>
-        // Datum Sperren
-        const gesperrteTage1 = ['2026-07-12', '2026-07-11', '2026-07-15', '2026-07-18', '2026-07-19' ];
-        const picker1 = document.getElementById('Datum');
+    // 1. Liste der gesperrten Tage
+    const ausgebuchtTage = ['2026-09-07'];
+    const fussballTage = ['2026-07-12', '2026-07-11', '2026-07-15', '2026-07-18', '2026-07-19'];
+    
+    // Tage, an denen entgegen der normalen Ruhetage (So/Mo) trotzdem offen ist
+    const eventTage = ['']; 
 
-        picker1.addEventListener('change', function (e) {
-            if (gesperrteTage1.includes(e.target.value)) {
-                alert('Keine Reservationen für Fussballspiele und die WM Lounge');
-                e.target.value = '';
-            }
-        });
-    </script>
+    // Vergangene Tage automatisch sperren
+    const today = new Date().toISOString().split("T")[0];
+    dateInput.min = today;
 
-    <script>
+    // Funktion zum Sperren / Freigeben des Buttons
+    function setFormularStatus(istUngueltig, text = "") {
+        if (istUngueltig) {
+            hinweisDiv.innerText = text;
+            hinweisDiv.style.display = "block";
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = "0.5";
+            submitBtn.style.cursor = "not-allowed";
+        } else {
+            hinweisDiv.innerText = "";
+            hinweisDiv.style.display = "none";
+            submitBtn.disabled = false;
+            submitBtn.style.opacity = "1";
+            submitBtn.style.cursor = "pointer";
+        }
+    }
 
-        document.addEventListener("DOMContentLoaded", function () {
-            const dateInput = document.getElementById("Datum");
+    // Pruefung bei Aenderung des Datums
+    dateInput.addEventListener("change", function () {
+        const selectedValue = this.value;
+        if (!selectedValue) {
+            setFormularStatus(false);
+            return;
+        }
 
-            // 1. Liste der Tage, an denen Montag/Sonntag erlaubt ist
-            const eventTage = [];
+        const selectedDate = new Date(selectedValue);
+        const dayOfWeek = selectedDate.getDay(); // 0 = Sonntag, 1 = Montag
 
-            // 2. Verhindern, dass vergangene Tage gewaehlt werden
-            const today = new Date().toISOString().split("T")[0];
-            dateInput.min = today;
+        // Fall 1: Tag ist komplett ausgebucht
+        if (ausgebuchtTage.includes(selectedValue)) {
+            setFormularStatus(true, "Wir sind ausgebucht. Eine Reservierung ist an diesem Datum nicht mehr moeglich.");
+            return;
+        }
 
-            // 3. Pruefung bei jeder Auswahl
-            dateInput.addEventListener("change", function () {
-                const selectedValue = this.value; // Das gewaehlte Datum (z.B. "2026-03-29")
-                const selectedDate = new Date(selectedValue);
-                const dayOfWeek = selectedDate.getDay();
+        // Fall 2: WM-Lounge / Fussballspiele
+        if (fussballTage.includes(selectedValue)) {
+            setFormularStatus(true, "Keine Reservationen fuer Fussballspiele und die WM Lounge moeglich.");
+            return;
+        }
 
-                // PRUEFUNG: Ist das Datum in der Ausnahme-Liste?
-                const istEventTag = eventTage.includes(selectedValue);
+        // Fall 3: Ruhetag (Sonntag / Montag)
+        const istEventTag = eventTage.includes(selectedValue);
+        if (!istEventTag && (dayOfWeek === 0 || dayOfWeek === 1)) {
+            setFormularStatus(true, "An diesem Tag ist das Joker's Pub geschlossen. Bitte waehlen Sie ein anderes Datum.");
+            return;
+        }
 
-                // Wenn es KEIN Event-Tag ist, gelten die Sperrtage
-                if (!istEventTag) {
-                    if (dayOfWeek === 0 || dayOfWeek === 1) {
-                        alert("An diesem Tag ist das Joker's Pub geschlossen. Bitte wählen Sie ein anderes Datum.");
-                        this.value = "";
-                    }
-                }
-                // Wenn es ein Event-Tag ist, passiert nichts – die Auswahl bleibt gueltig!
-            });
-        });
-
-
-
-    </script>
+        // Wenn alles passt: Formular freigeben
+        setFormularStatus(false);
+    });
+});
+</script>
+    
 </body>
 
 </html>
