@@ -184,13 +184,13 @@ document.addEventListener("DOMContentLoaded", function () {
     // Funktion zum Sperren / Freigeben des Buttons
     function setFormularStatus(istUngueltig, text = "") {
         if (istUngueltig) {
-            hinweisDiv.innerText = text;
+            hinweisDiv.innerhtml = text;
             hinweisDiv.style.display = "block";
             submitBtn.disabled = true;
             submitBtn.style.opacity = "0.5";
             submitBtn.style.cursor = "not-allowed";
         } else {
-            hinweisDiv.innerText = "";
+            hinweisDiv.innerhtml = "";
             hinweisDiv.style.display = "none";
             submitBtn.disabled = false;
             submitBtn.style.opacity = "1";
