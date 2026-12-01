@@ -168,7 +168,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // 1. Liste der gesperrten Tage
     const ausgebuchtTage = ['2026-09-06', '2026-09-16'];
-    const spezial = ['2026-11-25'];
+    const spezial = ['2026-12-29'];
 
     const fussballTage = ['2026-08-17', '2026-08-18', '2026-08-19', '2026-08-20', ''];
     
@@ -222,7 +222,8 @@ function setFormularStatus(istUngueltig, text = "") {
                 // Fall 2: WM-Lounge / Fussballspiele
         if (spezial.includes(selectedValue)) {
             //setFormularStatus(true, "Wir sind ausgebucht. Eine Reservierung ist an diesem Datum nicht mehr möglich. <br> Evtl. gibt es spontan noch ein paar freie Plätze.");
-            setFormularStatus(true, "Für diesen Abend bzw. dieses Quiz sind wir ausgebucht und können leider keine Reservationen mehr annehmen. Ihr dürft euch gerne via Kontaktformular melden, falls wir euch auf die Warteliste setzten dürfen.");
+            // setFormularStatus(true, "Für diesen Abend bzw. dieses Quiz sind wir ausgebucht und können leider keine Reservationen mehr annehmen. Ihr dürft euch gerne via Kontaktformular melden, falls wir euch auf die Warteliste setzten dürfen.");
+            setFormularStatus(true, "An diesem Tag sind wir zum Ramsen leider schon komplett ausgebucht! <br> Freie Plätze haben wir noch an folgenden Tagen: 27.12 , 28.12. & 30.12");
             return;
         }
 
